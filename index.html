@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1"
+  />
+  <title>Bradley’s of Burton — Car & Van Hire</title>
+
+  <!-- Tailwind (Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#111827' }, /* near-black */
+            accent: { DEFAULT: '#ef4444' }  /* red for CTA if needed */
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(0,0,0,0.06)'
+          },
+          borderRadius: { '2xl': '1rem' }
+        }
+      }
+    }
+  </script>
+  <style>
+    html,body { background: #f8fafc; color:#0f172a; }
+    .btn{ @apply inline-flex items-center justify-center rounded-2xl px-4 py-2 text-sm font-medium transition active:scale-[.99]; }
+    .btn-primary{ @apply bg-black text-white hover:bg-gray-900; }
+    .btn-secondary{ @apply bg-white text-gray-900 border hover:bg-gray-50; }
+    .badge{ @apply text-[11px] px-2 py-1 rounded-full border bg-white/90; }
+    .card{ @apply bg-white border rounded-2xl shadow-soft; }
+    .field{ @apply w-full rounded-xl border px-3 py-2; }
+    .label{ @apply text-sm text-slate-600; }
+    .backdrop{ background: rgba(0,0,0,.35); }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur bg-white/80 border-b">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-2xl bg-black grid place-items-center text-white font-bold">B</div>
+        <div>
+          <p class="text-xs leading-none text-slate-500">Bradley’s of Burton</p>
+          <h1 class="text-lg font-semibold -mt-0.5">Car & Van Hire</h1>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#fleet" class="hover:underline">Fleet</a>
+        <a href="#why" class="hover:underline">Why Us</a>
+        <a href="#faq" class="hover:underline">FAQ</a>
+        <button class="btn btn-primary">Manage Booking</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Search Card -->
+  <section class="max-w-7xl mx-auto px-4 pt-6">
+    <div class="card p-4">
+      <div class="grid gap-3 md:grid-cols-6">
+        <div class="md:col-span-2">
+          <label class="label">Pickup location</label>
+          <select id="pickup" class="field mt-1"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="label">Drop-off location</label>
+          <select id="dropoff" class="field mt-1"></select>
+        </div>
+        <div>
+          <label class="label">Pickup date</label>
+          <input id="start" type="date" class="field mt-1" />
+        </div>
+        <div>
+          <label class="label">Drop-off date</label>
+          <input id="end" type="date" class="field mt-1" />
+        </div>
+        <div>
+          <label class="label">Pickup time</label>
+          <input id="time" type="time" class="field mt-1" />
+        </div>
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+        <span id="summaryDays" class="flex items-center gap-2"></span>
+        <span id="summaryRoute" class="flex items-center gap-2"></span>
+        <span id="summaryTime" class="flex items-center gap-2"></span>
+        <div class="ms-auto flex items-center gap-2">
+          <input id="query" placeholder="Search make or model" class="field w-48" />
+          <button id="searchBtn" class="btn btn-primary">Search</button>
+        </div>
+      </div>
+
+      <div class="mt-3 flex gap-2 text-sm">
+        <select id="groupFilter" class="field max-w-[180px]">
+          <option value="all">All groups</option>
+          <option>Economy</option>
+          <option>Compact</option>
+          <option>SUV</option>
+          <option>Van</option>
+        </select>
+        <select id="gearFilter" class="field max-w-[180px]">
+          <option value="all">Any</option>
+          <option>Manual</option>
+          <option>Automatic</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fleet Grid -->
+  <section id="fleet" class="max-w-7xl mx-auto px-4 py-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></section>
+
+  <!-- Why -->
+  <section id="why" class="max-w-7xl mx-auto px-4 pt-2 pb-8">
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="card p-5">
+        <div class="font-semibold text-base mb-1">Transparent pricing</div>
+        <p class="text-slate-600 text-sm">No hidden fees. VAT shown. Clear deposit rules.</p>
+      </div>
+      <div class="card p-5">
+        <div class="font-semibold text-base mb-1">Flexible options</div>
+        <p class="text-slate-600 text-sm">One-way, long-term and vans available.</p>
+      </div>
+      <div class="card p-5">
+        <div class="font-semibold text-base mb-1">Local service</div>
+        <p class="text-slate-600 text-sm">Burton-based team with 24/7 roadside assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-7xl mx-auto px-4 pb-16">
+    <div class="card p-5">
+      <div class="font-semibold text-lg mb-2">FAQ</div>
+      <div class="grid md:grid-cols-2 gap-6 text-sm">
+        <div>
+          <p class="font-medium">Documents required?</p>
+          <p class="text-slate-600">Full UK licence (2+ years), proof of address, and payment card in driver’s name.</p>
+        </div>
+        <div>
+          <p class="font-medium">Mileage?</p>
+          <p class="text-slate-600">Standard 150 miles/day. Unlimited available on request.</p>
+        </div>
+        <div>
+          <p class="font-medium">Cancellation?</p>
+          <p class="text-slate-600">Free up to 24h before pickup. Within 24h, 1 day charge.</p>
+        </div>
+        <div>
+          <p class="font-medium">Insurance excess?</p>
+          <p class="text-slate-600">Varies by group. Add SDI to reduce excess to £0.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Modal -->
+  <div id="modal" class="hidden fixed inset-0 z-50">
+    <div class="absolute inset-0 backdrop"></div>
+    <div class="absolute inset-x-0 bottom-0 md:inset-0 md:m-auto md:h-[80vh] md:max-w-5xl card overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b">
+        <div class="flex items-center gap-2 font-semibold">Complete your booking</div>
+        <button class="btn btn-secondary" onclick="closeModal()">Close</button>
+      </div>
+      <div class="grid md:grid-cols-5 gap-6 p-6">
+        <!-- Summary -->
+        <div class="md:col-span-2">
+          <div class="overflow-hidden rounded-xl border">
+            <div class="relative aspect-[16/9] bg-slate-100">
+              <img id="sumImg" class="absolute inset-0 h-full w-full object-cover" alt="">
+            </div>
+            <div class="p-4">
+              <div class="font-semibold" id="sumTitle"></div>
+              <div class="text-xs text-slate-500" id="sumRoute"></div>
+              <div class="text-xs text-slate-500" id="sumDates"></div>
+              <div class="h-px bg-slate-200 my-3"></div>
+              <div class="space-y-2 text-sm" id="priceBreak"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forms -->
+        <div class="md:col-span-3 space-y-4">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="label">First name</label>
+              <input id="fn" class="field mt-1" placeholder="First name">
+            </div>
+            <div>
+              <label class="label">Last name</label>
+              <input id="ln" class="field mt-1" placeholder="Last name">
+            </div>
+            <div class="col-span-2">
+              <label class="label">Email</label>
+              <input id="email" class="field mt-1" placeholder="you@example.com">
+            </div>
+            <div class="col-span-2">
+              <label class="label">Mobile</label>
+              <input id="mobile" class="field mt-1" placeholder="07…">
+            </div>
+            <div class="col-span-2">
+              <label class="label">Address</label>
+              <input id="addr" class="field mt-1" placeholder="123 High St, Burton-on-Trent">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-semibold">Extras</div>
+            <div id="extrasList" class="space-y-2"></div>
+            <div class="flex items-end gap-2">
+              <div class="flex-1">
+                <label class="label">Promo code</label>
+                <input id="promo" class="field mt-1" placeholder="Enter code (try WOW10)">
+              </div>
+              <button class="btn btn-secondary" onclick="updatePrices()">Apply</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="font-semibold">Payment</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="col-span-2">
+                <label class="label">Card number</label>
+                <input class="field mt-1" placeholder="4242 4242 4242 4242">
+              </div>
+              <div>
+                <label class="label">Expiry</label>
+                <input class="field mt-1" placeholder="MM/YY">
+              </div>
+              <div>
+                <label class="label">CVC</label>
+                <input class="field mt-1" placeholder="123">
+              </div>
+            </div>
+            <label class="flex items-center gap-2 text-sm">
+              <input id="agree" type="checkbox" class="h-4 w-4">
+              I accept the Terms, Privacy, and Insurance Policy.
+            </label>
+            <div class="flex items-center justify-between pt-1">
+              <div class="text-sm text-slate-600">Total due today:
+                <span id="sumTotal" class="font-semibold">£0.00</span>
+              </div>
+              <button id="payBtn" class="btn btn-primary" onclick="confirmBooking()">Pay & Book</button>
+            </div>
+            <div class="text-xs text-slate-500">Demo only — connect Stripe to take real payments.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t bg-white/70">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <p class="font-semibold">Bradley’s of Burton</p>
+        <p class="text-slate-600">Burton-on-Trent • Company No. 12345678</p>
+      </div>
+      <div class="space-y-1">
+        <a class="block hover:underline" href="#">Terms & Conditions</a>
+        <a class="block hover:underline" href="#">Privacy Policy</a>
+        <a class="block hover:underline" href="#">Insurance & Excess</a>
+      </div>
+      <div class="text-slate-600">
+        <p>Need help? Call 01283 000 000</p>
+        <p class="text-xs">© <span id="year"></span> Bradley’s of Burton. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Script -->
+  <script>
+    // ---- Data ----
+    const LOCATIONS = [
+      { id: "BUR", name: "Burton-on-Trent Downtown" },
+      { id: "BHX", name: "Birmingham Airport (BHX)" },
+      { id: "MAN", name: "Manchester Airport (MAN)" },
+      { id: "LHR", name: "London Heathrow (LHR)" },
+    ];
+
+    const FLEET = [
+      {
+        id: "eco-fiesta", brand: "Ford", model: "Fiesta or similar", group: "Economy",
+        seats: 5, doors: 5, transmission: "Manual", fuel: "Petrol",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1200&auto=format&fit=crop",
+        dayRate: 28, deposit: 150, bestseller: false
+      },
+      {
+        id: "cmp-corsa", brand: "Vauxhall", model: "Corsa or similar", group: "Compact",
+        seats: 5, doors: 5, transmission: "Automatic", fuel: "Petrol",
+        image: "https://images.unsplash.com/photo-1590362891991-f776e747a588?q=80&w=1200&auto=format&fit=crop",
+        dayRate: 36, deposit: 200, bestseller: true
+      },
+      {
+        id: "suv-qashqai", brand: "Nissan", model: "Qashqai or similar", group: "SUV",
+        seats: 5, doors: 5, transmission: "Automatic", fuel: "Hybrid",
+        image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1e8?q=80&w=1200&auto=format&fit=crop",
+        dayRate: 52, deposit: 300, bestseller: false
+      },
+      {
+        id: "van-transit", brand: "Ford", model: "Transit L2H2", group: "Van",
+        seats: 3, doors: 4, transmission: "Manual", fuel: "Diesel",
+        image: "https://images.unsplash.com/photo-1579656548992-a08f7a0cfe9a?q=80&w=1200&auto=format&fit=crop",
+        dayRate: 65, deposit: 500, bestseller: false
+      },
+    ];
+
+    const EXTRAS = [
+      { id: "sdi", name: "Super Damage Insurance (SDI)", pricePerDay: 14, hint: "Reduces excess to £0" },
+      { id: "gps", name: "GPS Navigation", pricePerDay: 5 },
+      { id: "chair", name: "Child Seat", pricePerDay: 4 },
+      { id: "add", name: "Additional Driver", pricePerDay: 7 },
+    ];
+
+    const VAT_RATE = 0.2;
+
+    // ---- State ----
+    let selectedCar = null;
+    let selectedExtras = new Set();
+
+    // ---- Utils ----
+    const £ = (n) => new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 2 }).format(n);
+    const nights = (s, e) => Math.max(1, Math.ceil((new Date(e) - new Date(s)) / 86400000));
+    const fmtDate = (d) => new Date(d).toLocaleDateString("en-GB", { weekday: "short", day: "2-digit", month: "short", year: "numeric" });
+
+    // ---- Init ----
+    function init() {
+      // Year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Locations
+      const pickupSel = document.getElementById('pickup');
+      const dropoffSel = document.getElementById('dropoff');
+      LOCATIONS.forEach(l => {
+        const o1 = new Option(l.name, l.id);
+        const o2 = new Option(l.name, l.id);
+        pickupSel.add(o1); dropoffSel.add(o2);
+      });
+      pickupSel.value = "BUR"; dropoffSel.value = "BUR";
+
+      // Dates default (tomorrow → +2 days)
+      const start = new Date(Date.now() + 86400000);
+      const end = new Date(Date.now() + 3*86400000);
+      document.getElementById('start').value = start.toISOString().slice(0,10);
+      document.getElementById('end').value = end.toISOString().slice(0,10);
+      document.getElementById('time').value = "10:00";
+
+      // Extras in modal
+      const exWrap = document.getElementById('extrasList');
+      EXTRAS.forEach(e => {
+        const row = document.createElement('label');
+        row.className = "flex items-center justify-between gap-4 p-3 rounded-xl border hover:bg-slate-50";
+        row.innerHTML = `
+          <div class="flex items-center gap-3">
+            <input type="checkbox" data-extra="${e.id}" class="h-4 w-4">
+            <div>
+              <div class="text-sm font-medium">${e.name}</div>
+              ${e.hint ? `<div class="text-xs text-slate-500">${e.hint}</div>` : ""}
+            </div>
+          </div>
+          <div class="text-sm">${£(e.pricePerDay)}/day</div>
+        `;
+        exWrap.appendChild(row);
+      });
+
+      // Listeners
+      ['pickup','dropoff','start','end','time','query','groupFilter','gearFilter'].forEach(id=>{
+        document.getElementById(id).addEventListener('input', renderSummariesAndFleet);
+      });
+      document.getElementById('searchBtn').addEventListener('click', renderSummariesAndFleet);
+
+      renderSummariesAndFleet();
+    }
+
+    // ---- Summaries + Fleet ----
+    function renderSummariesAndFleet() {
+      const s = document.getElementById('start').value;
+      const e = document.getElementById('end').value;
+      const t = document.getElementById('time').value;
+      const days = nights(s, e);
+
+      const pickupName = LOCATIONS.find(l=>l.id===document.getElementById('pickup').value)?.name;
+      const dropoffName = LOCATIONS.find(l=>l.id===document.getElementById('dropoff').value)?.name;
+
+      document.getElementById('summaryDays').textContent = `${days} day${days>1?'s':''}`;
+      document.getElementById('summaryRoute').textContent = `${pickupName} → ${dropoffName}`;
+      document.getElementById('summaryTime').textContent = t;
+
+      renderFleet();
+    }
+
+    function renderFleet() {
+      const grid = document.getElementById('fleet');
+      grid.innerHTML = '';
+
+      const g = document.getElementById('groupFilter').value;
+      const gear = document.getElementById('gearFilter').value;
+      const q = document.getElementById('query').value.trim().toLowerCase();
+
+      const filtered = FLEET.filter(c =>
+        (g==='all' || c.group===g) &&
+        (gear==='all' || c.transmission===gear) &&
+        (`${c.brand} ${c.model}`.toLowerCase().includes(q))
+      );
+
+      filtered.forEach(car => {
+        const card = document.createElement('div');
+        card.className = "card overflow-hidden";
+        card.innerHTML = `
+          <div class="relative aspect-[16/9] bg-slate-100">
+            <img src="${car.image}" alt="${car.brand} ${car.model}" class="absolute inset-0 h-full w-full object-cover">
+            <div class="absolute left-3 top-3 flex gap-2">
+              ${car.bestseller ? `<span class="badge bg-emerald-600 text-white border-0">Bestseller</span>` : ''}
+              <span class="badge">${car.group}</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <div class="flex items-center gap-2 font-semibold text-lg">
+              ${car.brand} <span class="font-normal text-slate-500">${car.model}</span>
+            </div>
+            <div class="text-xs text-slate-500 mt-1">${car.seats} seats • ${car.doors} doors • ${car.transmission} • ${car.fuel}</div>
+            <div class="mt-3 flex items-end justify-between">
+              <div>
+                <div class="text-slate-500 text-xs">from</div>
+                <div class="text-2xl font-semibold">${£(car.dayRate)} <span class="text-sm font-normal text-slate-500">/day</span></div>
+                <div class="text-xs text-slate-500">Deposit ${£(car.deposit)}</div>
+              </div>
+              <button class="btn btn-primary" data-book="${car.id}">Book</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // attach book handlers
+      grid.querySelectorAll('[data-book]').forEach(btn=>{
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-book');
+          const car = FLEET.find(c=>c.id===id);
+          openModal(car);
+        });
+      });
+    }
+
+    // ---- Modal ----
+    function openModal(car) {
+      selectedCar = car;
+      selectedExtras = new Set();
+      document.getElementById('promo').value = '';
+
+      // reset extra toggles
+      document.querySelectorAll('#extrasList input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+        cb.onchange = (e) => {
+          const id = e.target.getAttribute('data-extra');
+          if (e.target.checked) selectedExtras.add(id); else selectedExtras.delete(id);
+          updatePrices();
+        };
+      });
+
+      document.getElementById('sumImg').src = car.image;
+      document.getElementById('sumTitle').textContent = `${car.brand} ${car.model} • ${car.group} • ${car.transmission} • ${car.fuel}`;
+
+      const pickupName = LOCATIONS.find(l=>l.id===document.getElementById('pickup').value)?.name;
+      const dropoffName = LOCATIONS.find(l=>l.id===document.getElementById('dropoff').value)?.name;
+      const s = document.getElementById('start').value;
+      const e = document.getElementById('end').value;
+      const t = document.getElementById('time').value;
+
+      document.getElementById('sumRoute').textContent = `${pickupName} → ${dropoffName}`;
+      document.getElementById('sumDates').textContent = `${fmtDate(s)} → ${fmtDate(e)} • ${t}`;
+
+      updatePrices();
+      document.getElementById('agree').checked = false;
+
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function closeModal(){ document.getElementById('modal').classList.add('hidden'); }
+
+    function updatePrices(){
+      if (!selectedCar) return;
+      const s = document.getElementById('start').value;
+      const e = document.getElementById('end').value;
+      const d = nights(s,e);
+
+      const base = selectedCar.dayRate * d;
+      const extra = Array.from(selectedExtras).reduce((sum,id)=>{
+        const ex = EXTRAS.find(x=>x.id===id);
+        return sum + (ex ? ex.pricePerDay * d : 0);
+      },0);
+
+      const promo = (document.getElementById('promo').value || '').toUpperCase()==='WOW10'
+        ? 0.1 * (base + extra) : 0;
+
+      const subtotal = base + extra - promo;
+      const vat = subtotal * VAT_RATE;
+      const total = subtotal + vat;
+
+      const priceBreak = document.getElementById('priceBreak');
+      priceBreak.innerHTML = `
+        <div class="flex justify-between"><span>Car hire (${d} day${d>1?'s':''})</span><span>${£(base)}</span></div>
+        ${Array.from(selectedExtras).map(id=>{
+          const ex = EXTRAS.find(x=>x.id===id);
+          return `<div class="flex justify-between"><span>${ex.name}</span><span>${£(ex.pricePerDay * d)}</span></div>`;
+        }).join('')}
+        ${promo>0 ? `<div class="flex justify-between text-emerald-700"><span>Promo (WOW10)</span><span>-${£(promo)}</span></div>` : ''}
+        <div class="h-px bg-slate-200 my-2"></div>
+        <div class="flex justify-between"><span>Subtotal</span><span>${£(subtotal)}</span></div>
+        <div class="flex justify-between text-slate-500"><span>VAT (20%)</span><span>${£(vat)}</span></div>
+        <div class="flex justify-between font-semibold text-lg"><span>Total</span><span>${£(total)}</span></div>
+        <p class="text-xs text-slate-500">Refundable deposit at pickup: ${£(selectedCar.deposit)}</p>
+      `;
+      document.getElementById('sumTotal').textContent = £(total);
+    }
+
+    function confirmBooking(){
+      const agree = document.getElementById('agree').checked;
+      if (!agree) { alert('Please accept the terms to proceed.'); return; }
+      const ref = `LGP-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+      closeModal();
+      alert(`Booking confirmed! Ref: ${ref}`);
+      // In production: POST to your backend + send email receipt
+    }
+
+    // start
+    init();
+    window.updatePrices = updatePrices;
+    window.closeModal   = closeModal;
+    window.confirmBooking = confirmBooking;
+  </script>
+</body>
+</html>
